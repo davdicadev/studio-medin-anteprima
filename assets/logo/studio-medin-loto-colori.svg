@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" width="48" height="40" fill="none" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Studio Medin">
+  <path d="M24 5c5 6 5 16 0 25-5-9-5-19 0-25z" stroke="#8E4B57"/>
+  <path d="M24 30c-7-2-12-8-12-16 5 2 9 6 12 16z" stroke="#1C5566"/>
+  <path d="M24 30c7-2 12-8 12-16-5 2-9 6-12 16z" stroke="#1C5566"/>
+  <path d="M24 30c-10 1-18-4-21-11 7-1 15 3 21 11z" stroke="#8E4B57"/>
+  <path d="M24 30c10 1 18-4 21-11-7-1-15 3-21 11z" stroke="#8E4B57"/>
+  <path d="M13 35c7-2.5 15-2.5 22 0" stroke="#1E2733"/>
+</svg>
