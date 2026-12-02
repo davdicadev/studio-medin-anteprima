@@ -1720,3 +1720,302 @@ html:not(.js) .js-solo { display: none !important; }
 .card-terapia__foto { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; }
 .hero-trattamento__img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 28px; }
 .arco-foto--viso { object-position: 50% 62%; }
+
+/* 16. Home: fascia "Test in studio" (dicembre 2026)
+   ========================================================================== */
+.fascia-test { padding-block: clamp(56px, 7vw, 96px); scroll-margin-top: 16px; }
+.fascia-test__testa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.fascia-test__testa > div:first-child { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.fascia-test__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 360px; }
+.fascia-test__intro p { color: var(--c-petrolio-testo-su-scuro); }
+.sezione--petrolio .link-freccia,
+.sezione--petrolio .link-freccia:hover { color: var(--c-bianco); }
+
+.griglia-test {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.card-test {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px;
+  border: 1px solid var(--c-petrolio-linea-scura);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .06);
+}
+.card-test__strumento {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--c-petrolio-tenue-su-scuro);
+}
+.card-test__titolo {
+  font-family: var(--f-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--c-bianco);
+}
+.card-test p:not(.card-test__strumento) { font-size: 16px; color: var(--c-petrolio-testo-su-scuro); }
+
+/* Card "Heart Coherence": bianca, tutta cliccabile, stessa altezza delle altre */
+.card-test--novita { padding: 0; border: 0; background: none; }
+.card-test__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--c-bianco);
+  color: var(--c-inchiostro);
+  text-decoration: none;
+  transition: box-shadow .2s ease;
+}
+.card-test__link:hover { color: var(--c-inchiostro); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45); }
+.card-test__link:focus-visible { outline: 2px solid var(--c-bianco); outline-offset: 3px; }
+.card-test--novita .card-test__strumento { color: var(--c-petrolio); }
+.card-test--novita .card-test__titolo { color: var(--c-inchiostro); }
+.card-test__testo { font-size: 16px; color: var(--c-testo); }
+.card-test__scopri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--c-petrolio);
+}
+.card-test__scopri svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.card-test__link:hover .card-test__scopri svg { transform: translateX(3px); }
+/* Con il terzo link "Test in studio" la riga dell'hero resta su una sola linea */
+.hero .link-aree { gap: 10px 18px; }
+.hero .link-area { letter-spacing: .1em; }
+
+/* 17. Biofeedback Heart Coherence: onda HRV, banner e pagina dedicata (dicembre 2026)
+   ========================================================================== */
+
+/* Link nel testo sulla banda petrolio (es. descrizione PPG) */
+.strumenti dd a { color: var(--c-bianco); text-underline-offset: 3px; }
+.strumenti dd a:hover { color: var(--c-bianco); text-decoration-thickness: 2px; }
+
+/* Onda HRV decorativa */
+.onda-hrv { display: block; width: 100%; height: auto; color: var(--c-petrolio); }
+@media (prefers-reduced-motion: no-preference) {
+  .onda-hrv__linea {
+    /* più lungo del tracciato (circa 480 unità): l'onda si disegna per intero */
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    animation: disegna-onda 2.4s ease-out .3s forwards;
+  }
+}
+@keyframes disegna-onda { to { stroke-dashoffset: 0; } }
+
+/* Banner in Salute integrata */
+.banner-hc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 48px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: var(--c-petrolio-chiaro);
+  color: var(--c-inchiostro);
+  text-decoration: none;
+  transition: box-shadow .2s ease;
+}
+.banner-hc:hover { color: var(--c-inchiostro); box-shadow: var(--ombra-flottante); }
+.banner-hc__testo { display: flex; flex: 1 1 360px; flex-direction: column; gap: 12px; min-width: 0; }
+.banner-hc__titolo { font-family: var(--f-serif); font-weight: 600; font-size: clamp(30px, 3vw, 40px); line-height: 1.1; }
+.banner-hc__descrizione { color: var(--c-testo-forte); }
+.banner-hc__bottone {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--c-petrolio);
+  color: var(--c-bianco);
+  font-weight: 500;
+  transition: background-color .2s ease;
+}
+.banner-hc__bottone svg { width: 18px; height: 18px; }
+.banner-hc:hover .banner-hc__bottone { background: var(--c-petrolio-scuro); }
+.banner-hc__onda { flex: 1 1 300px; min-width: 0; max-width: 420px; height: auto; color: var(--c-petrolio); }
+.banner-hc .onda-hrv__linea { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+
+/* Pagina Biofeedback Heart Coherence */
+.hero-bf__foto { display: flex; flex-direction: column; gap: 16px; }
+.hero-bf__segnaposto { width: 100%; aspect-ratio: 4 / 3.6; border-radius: 28px; padding: 24px; }
+.barra-hrv {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--c-bianco);
+}
+.barra-hrv .onda-hrv { flex: 1; min-width: 0; max-height: 48px; }
+.barra-hrv__etichetta {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--c-petrolio);
+}
+
+.segnali {
+  flex: 1.7 1 520px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 0 40px;
+  align-content: start;
+  border-top: 1px solid var(--c-petrolio-linea);
+}
+.segnali li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--c-petrolio-linea);
+}
+.segnali .pallino { width: 8px; height: 8px; }
+
+.griglia-bf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+  gap: 24px;
+}
+.card-bf {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: var(--c-avorio);
+}
+.card-bf__onda { margin-top: auto; padding-top: 8px; }
+.elenco-spunte { border-top: 1px solid var(--c-linea-media); }
+.elenco-spunte li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--c-linea-media);
+}
+.elenco-spunte svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--c-petrolio); }
+
+.griglia-strumenti-bf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 20px;
+}
+.card-strumento-bf {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 28px;
+  border: 1px solid var(--c-petrolio-bordo);
+  border-radius: 28px;
+  background: var(--c-bianco);
+}
+.card-strumento-bf .segnaposto { height: 220px; font-size: 12px; }
+.card-strumento-bf__testo { display: flex; flex-direction: column; gap: 10px; padding: 0 12px; }
+.card-strumento-bf__dove { font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--c-petrolio); }
+.card-strumento-bf__titolo { font-family: var(--f-serif); font-weight: 600; font-size: 32px; line-height: 1.1; }
+
+.pillole-bf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.pillole-bf li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--c-petrolio-chiaro);
+}
+.pillole-bf svg { flex: none; width: 24px; height: 24px; color: var(--c-petrolio); }
+
+.griglia-routine {
+  flex: 1.4 1 480px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  align-content: start;
+}
+.sezione--petrolio .affiancati--lista > .colonna-testo { flex: 1 1 320px; }
+.icona-routine { width: 30px; height: 30px; }
+.icona-routine--sole { color: #F2C28B; }
+.icona-routine--luna { color: var(--c-petrolio-tenue-su-scuro); }
+.griglia-routine .card-test__strumento { font-size: 14px; letter-spacing: .14em; }
+
+.campi-bf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+.campi-bf li {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 8px 22px;
+  border: 1px solid var(--c-petrolio-bordo);
+  border-radius: 18px;
+  background: var(--c-bianco);
+  font-family: var(--f-serif);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.tempi-bf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+.tempi-bf li { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--c-petrolio-su-scuro); }
+.tempi-bf li:nth-child(2) { border-top-color: var(--c-petrolio-medio); }
+.tempi-bf li:nth-child(3) { border-top-color: var(--c-petrolio); }
+.tempi-bf__quando { font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--c-petrolio); }
+.tempi-bf__cosa { font-family: var(--f-serif); font-weight: 500; font-size: 24px; line-height: 1.3; }
+.motto-bf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 40px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: var(--c-avorio);
+}
+.motto-bf__titolo { font-family: var(--f-serif); font-weight: 600; font-size: 26px; }
+.motto-bf .testo { flex: 1 1 320px; }
+
+.cta-box--bf { gap: 20px; }
+.cta-box--bf__titolo {
+  max-width: 18em;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(32px, 3.8vw, 50px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
